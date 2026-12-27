@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuale d'Uso – GuidaPA</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    :root {
+      --terra: #b5432a;
+      --terra-d: #8e3320;
+      --oro: #d99b1e;
+      --mare: #185c75;
+      --txt: #26201c;
+      --muted: #695f57;
+      --line: #e4dad0;
+      --bg-soft: #faf6f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--txt);
+      line-height: 1.52;
+      font-size: 10.5pt;
+      background: #fff;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 20px; }
+    @media print {
+      .wrap { max-width: none; padding: 0; }
+      .no-print { display: none !important; }
+      h2 { break-after: avoid; page-break-after: avoid; }
+      h3 { break-after: avoid; page-break-after: avoid; }
+      .box, table, .step-card { break-inside: avoid; page-break-inside: avoid; }
+      .page-break { break-before: page; page-break-before: always; }
+    }
+    .top-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px; background: var(--bg-soft); border: 1px solid var(--line);
+      border-radius: 10px; margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block; padding: 8px 14px; border-radius: 8px;
+      background: var(--terra); color: #fff; text-decoration: none; font-weight: 600;
+      border: none; cursor: pointer; font-size: 10pt;
+    }
+    .btn.sec { background: #fff; color: var(--terra-d); border: 1px solid var(--line); }
+    .cover {
+      border: 2px solid var(--terra);
+      border-radius: 14px;
+      padding: 26px 28px;
+      background: linear-gradient(135deg, #fffaf3 0%, #f9efe4 100%);
+      margin-bottom: 20px;
+    }
+    .cover .tag {
+      display: inline-block; background: var(--terra); color: #fff;
+      padding: 3px 10px; border-radius: 999px; font-size: 8.5pt; font-weight: 700;
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    .cover h1 { margin: 10px 0 6px; font-size: 23pt; color: var(--terra-d); }
+    .cover p.sub { margin: 0 0 12px; font-size: 11.5pt; color: var(--muted); }
+    .toc {
+      background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px 18px; margin-bottom: 18px;
+    }
+    .toc h3 { margin: 0 0 6px; color: var(--terra-d); font-size: 11pt; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; }
+    .toc li { margin: 3px 0; font-size: 9.8pt; }
+    .toc a { color: var(--mare); text-decoration: none; }
+    h2 {
+      font-size: 14.5pt; color: var(--terra-d);
+      border-bottom: 2px solid var(--terra);
+      padding-bottom: 4px; margin: 22px 0 10px;
+    }
+    h3 { font-size: 11.3pt; color: var(--mare); margin: 14px 0 6px; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0 10px; padding-left: 20px; }
+    li { margin: 3px 0; }
+    code {
+      background: #f3ece2; padding: 1px 5px; border-radius: 4px;
+      font-family: Consolas, ui-monospace, monospace; font-size: 9.5pt;
+    }
+    a { color: var(--mare); }
+    .box {
+      border-left: 4px solid var(--oro); background: #fffaf0;
+      padding: 9px 13px; border-radius: 6px; margin: 10px 0; font-size: 9.8pt;
+    }
+    .box.sec { border-left-color: var(--mare); background: #f1f7fa; }
+    .box.warn { border-left-color: var(--terra); background: #fdf3f0; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9.6pt; }
+    th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-soft); color: var(--terra-d); font-weight: 700; }
+    .badge {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 8.5pt; font-weight: 700; background: #eee;
+    }
+    footer {
+      margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 8.8pt; color: var(--muted); text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-actions no-print">
+    <a class="btn sec" href="index.html">← Torna a GuidaPA</a>
+    <div>
+      <a class="btn sec" href="Manuale_Uso_GuidaPA.pdf" download>⬇️ Scarica PDF pronto</a>
+      <button class="btn" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+    </div>
+  </div>
+
+  <header class="cover">
+    <span class="tag">Manuale Operativo Completo</span>
+    <h1>🧭 GuidaPA</h1>
+    <p class="sub">Applicazione web progressiva (PWA) per la gestione delle proposte delle agenzie, dei preventivi, della fatturazione e della conduzione dei tour guidati tra <b>Palermo, Monreale e Cefalù</b>.</p>
+    <p style="margin:0;font-size:9.5pt;color:#5b5048">
+      Versione v21 · 48 Siti &amp; 15 Pacchetti · Mappa Stradale · Cloud JSONBin.io · Google Gemini AI · Piano Pioggia · Crociere &amp; Estratto Conto
+    </p>
+  </header>
+
+  <nav class="toc">
+    <h3>Indice degli argomenti</h3>
+    <ol>
+      <li><a href="#cap1">Come funziona GuidaPA (PC, Telefono e Offline)</a></li>
+      <li><a href="#cap2">Pubblicare gratis l'app su GitHub Pages</a></li>
+      <li><a href="#cap3">Installare GuidaPA sullo smartphone (Android e iPhone)</a></li>
+      <li><a href="#cap4">Salvataggio Cloud con JSONBin.io (PC ↔ Telefono)</a></li>
+      <li><a href="#cap5">Assistente AI Google Gemini (creazione API Key e uso)</a></li>
+      <li><a href="#cap6">Configurazione: Profilo, Agenzie, 48 Siti, Cartelletta e POI</a></li>
+      <li><a href="#cap7">Richieste, Calendario .ics, Crociere, Preventivi e Fatture</a></li>
+      <li><a href="#cap8">Modalità Tour, Mappa Stradale, Scontrini, QR Ospiti e Report</a></li>
+      <li><a href="#cap9">Pulsante Cattivo Tempo (Piano Pioggia al coperto)</a></li>
+      <li><a href="#cap10">Sicurezza, Privacy, Backup completo e domande frequenti</a></li>
+    </ol>
+  </nav>
+
+  <section id="cap1">
+    <h2>1. Come funziona GuidaPA (PC, Telefono e Offline)</h2>
+    <p><b>GuidaPA</b> è progettata su misura per una guida turistica abilitata che lavora su chiamata di agenzie, tour operator e compagnie crocieristiche tra Palermo, Monreale e Cefalù. Unisce due momenti di lavoro distinti:</p>
+    <ul>
+      <li><b>A casa / alla scrivania (PC o tablet):</b> raccogli in un unico posto le richieste che arrivano sparse su WhatsApp ed email (estraendo i dati in automatico con Gemini), esporti gli appuntamenti nel <b>Calendario (.ics)</b>, controlli sovrapposizioni d'agenda, chiusure e tempi di rientro nave, calcoli preventivi (anche con gratuità/riduzioni scolastiche), emetti <b>estratti conto cumulativi mensili per agenzia</b> e invii in 1 clic solleciti cortesi per le fatture scadute.</li>
+      <li><b>Sul campo coi turisti (Smartphone, anche senza rete):</b> controlli i tempi live di ogni tappa e il conto alla rovescia <b>"Tutti a bordo"</b> per le crociere, segui il percorso pedonale/stradale sulla mappa integrata o apri l'intero itinerario su Google Maps, conti i partecipanti e le radioguide, mostri la <b>Cartelletta tavole zoomabili</b> e il <b>QR Scheda Ospiti</b>, fotografi gli <b>scontrini delle spese anticipate</b>, attivi il <b>Piano Pioggia al coperto</b> e a fine visita generi il report con giustificativi allegati.</li>
+    </ul>
+    <div class="box sec">
+      <b>Funzionamento ibrido Offline + Cloud + IndexedDB:</b> i dati dei servizi vengono salvati all'istante in <code>localStorage</code>, mentre le foto della Cartelletta didattica e degli scontrini vengono archiviate in <code>IndexedDB</code> per non saturare mai la memoria. Con <b>JSONBin.io</b> sincronizzi automaticamente PC e smartphone appena c'è connessione.
+    </div>
+  </section>
+
+  <section id="cap2">
+    <h2>2. Pubblicare gratis l'app su GitHub Pages</h2>
+    <p>Pubblicare la cartella su <b>GitHub Pages</b> ti fornisce un indirizzo web personale gratuito del tipo <code>https://tuonome.github.io/guidapa/</code>, necessario per aprire e installare l'app sul telefono. Non serve installare alcun programma sul computer.</p>
+
+    <h3>Procedura passo-passo dal browser (10 minuti una sola volta)</h3>
+    <ol>
+      <li>Crea un account gratuito su <b>https://github.com</b> (oppure accedi se ne hai già uno) e conferma il tuo indirizzo email.</li>
+      <li>In alto a destra clicca sul pulsante <b><code>+</code></b> → <b>New repository</b>.</li>
+      <li>Nel campo <b>Repository name</b> scrivi <code>guidapa</code>. Lascia selezionato <b>Public</b> (necessario per avere GitHub Pages gratis), spunta <b>Add a README file</b> e clicca sul pulsante verde <b>Create repository</b>.</li>
+      <li>Nella pagina del repository appena creato clicca su <b>Add file</b> → <b>Upload files</b>.</li>
+      <li>Apri sul computer la cartella <code>guidapa</code>, seleziona tutti i file principali (<code>index.html</code>, <code>leaflet.css</code>, <code>style.css</code>, <code>leaflet.js</code>, <code>app.js</code>, <code>percorso.js</code>, <code>cloud_ai.js</code>, <code>tour.js</code>, <code>extra.js</code>, <code>tourforge_plus.js</code>, <code>data.js</code>, <code>qrcode.js</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>icon.svg</code>, <code>.nojekyll</code>, <code>manuale.html</code>, <code>Manuale_Uso_GuidaPA.pdf</code>) e trascinali nel riquadro del browser. Attendi il completamento del caricamento e premi il pulsante verde <b>Commit changes</b>.</li>
+      <li>In alto nel repository clicca sulla scheda <b>Settings</b> (icona ingranaggio) e nel menu a sinistra clicca su <b>Pages</b>.</li>
+      <li>Sotto <b>Build and deployment → Source</b> scegli <b>Deploy from a branch</b>; sotto <b>Branch</b> seleziona <b><code>main</code></b> e la cartella <b><code>/ (root)</code></b>, quindi premi <b>Save</b>.</li>
+      <li>Attendi 1–2 minuti e ricarica la pagina <b>Settings → Pages</b>: comparirà in alto il tuo link attivo (es. <code>https://tuonome.github.io/guidapa/</code>).</li>
+    </ol>
+    <div class="box warn">
+      <b>Importante sulla privacy su GitHub:</b> i file caricati su GitHub contengono <b>solo il programma vuoto</b>, mai i tuoi clienti, le tue tariffe reali o le tue chiavi segrete. Tutti i tuoi dati personali viaggiano esclusivamente sul tuo browser e nel tuo archivio privato protetto da chiave su JSONBin.io. Non caricare mai su GitHub i file <code>guidapa-backup-*.json</code>.
+    </div>
+  </section>
+
+  <section id="cap3">
+    <h2>3. Installare GuidaPA sullo smartphone (Android e iPhone)</h2>
+    <p>Una volta ottenuto il tuo indirizzo <code>https://tuonome.github.io/guidapa/</code>, trasformalo in una vera icona sul telefono:</p>
+    <table>
+      <tr>
+        <th style="width:50%">📱 Smartphone Android (Chrome)</th>
+        <th style="width:50%">🍏 iPhone / iPad (Safari)</th>
+      </tr>
+      <tr>
+        <td>
+          1. Apri il link in <b>Google Chrome</b>.<br>
+          2. Tocca il menu <b>⋮</b> in alto a destra.<br>
+          3. Scegli <b>Installa app</b> (oppure <b>Aggiungi a schermata Home</b>).<br>
+          4. Conferma: troverai l'icona <b>🧭 GuidaPA</b> tra le tue app e si aprirà a schermo intero anche senza rete.
+        </td>
+        <td>
+          1. Apri il link in <b>Safari</b>.<br>
+          2. Tocca il pulsante <b>Condividi</b> (quadrato con freccia verso l'alto in basso).<br>
+          3. Scorri e tocca <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>.<br>
+          4. L'icona <b>🧭 GuidaPA</b> comparirà sulla Home come un'app nativa.
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="cap4" class="page-break">
+    <h2>4. Salvataggio Cloud con JSONBin.io (PC ↔ Telefono)</h2>
+    <p><b>JSONBin.io</b> è un servizio cloud gratuito che custodisce in un archivio privato (chiamato <i>Bin</i>) tutti i tuoi servizi, le agenzie, i siti e il profilo, mantenendo allineati computer e smartphone.</p>
+
+    <h3>Configurazione sul primo dispositivo (es. Computer)</h3>
+    <ol>
+      <li>Vai su <b>https://jsonbin.io</b> e registrati gratuitamente (puoi accedere direttamente col tuo account Google).</li>
+      <li>Apri la pagina delle chiavi API: <b>https://jsonbin.io/app/app/api-keys</b> (raggiungibile anche dal link diretto dentro GuidaPA in <b>⚙️ Profilo e dati</b>).</li>
+      <li>Copia il codice mostrato sotto <b>X-Master-Key</b> (inizia solitamente con <code>$2a$10$...</code> o <code>$2b$10$...</code>).</li>
+      <li>In GuidaPA apri <b>⚙️ Profilo e dati → ☁️ Salvataggio Cloud (JSONBin.io)</b> e incolla il codice nel campo <b>JSONBin Master Key</b>.</li>
+      <li>Clicca sul pulsante <b>✨ Crea nuovo archivio (Bin)</b>: GuidaPA creerà automaticamente un archivio privato, compilerà da sola il campo <b>Bin ID</b> e invierà i tuoi dati.</li>
+    </ol>
+
+    <h3>Collegamento del secondo dispositivo (es. Smartphone)</h3>
+    <ol>
+      <li>Apri GuidaPA sullo smartphone e vai in <b>⚙️ Profilo e dati → ☁️ Salvataggio Cloud</b>.</li>
+      <li>Incolla la <b>stessa Master Key</b> e lo <b>stesso Bin ID</b> generato sul computer.</li>
+      <li>Premi <b>💾 Salva impostazioni Cloud</b> e subito dopo <b>⬇️ Scarica da Cloud</b>: ritroverai istantaneamente tutte le tue agenzie e i tuoi servizi!</li>
+    </ol>
+
+    <h3>Significato dell'indicatore Cloud in alto a destra</h3>
+    <table>
+      <tr><th>Icona</th><th>Significato</th><th>Cosa fare</th></tr>
+      <tr><td><code>☁️ Locale</code></td><td>JSONBin non ancora configurato; salvataggio solo sul dispositivo.</td><td>Clicca sull'icona per aprire le impostazioni Cloud.</td></tr>
+      <tr><td><code>☁️ OK</code></td><td>Tutti i dati sono allineati col Cloud.</td><td>Nulla! Cliccandoci puoi forzare un controllo immediato.</td></tr>
+      <tr><td><code>☁️ ⏳</code></td><td>Salvataggio o lettura dal Cloud in corso.</td><td>Attendi un secondo.</td></tr>
+      <tr><td><code>☁️ ⚠️</code></td><td>Sei offline oppure c'è una modifica non ancora inviata.</td><td>Continua pure a lavorare: appena torna la rete invierà da sola (o clicca per riprovare).</td></tr>
+    </table>
+  </section>
+
+  <section id="cap5">
+    <h2>5. Assistente AI Google Gemini (creazione API Key e uso)</h2>
+    <p>Integrando la tua chiave gratuita di <b>Google Gemini</b>, hai un assistente storico-culturale personale pensato per chi guida gruppi a Palermo, Monreale e Cefalù.</p>
+
+    <h3>Come creare gratuitamente la API Key su Google</h3>
+    <ol>
+      <li>Apri il link ufficiale (presente anche dentro l'app): <b>https://aistudio.google.com/apikey</b> accedendo col tuo account Google.</li>
+      <li>Clicca sul pulsante blu <b>Create API key</b> (se richiesto, accetta i termini e scegli <i>Create API key in new project</i>).</li>
+      <li>Copia la stringa generata (inizia con <code>AIzaSy...</code>).</li>
+      <li>In GuidaPA apri <b>⚙️ Profilo e dati → ✨ Assistente AI (Google Gemini)</b>, incolla la chiave e premi <b>💾 Salva chiave Gemini</b>. Puoi verificare subito che tutto funzioni col tasto <b>🧪 Testa connessione Gemini</b>.</li>
+      <li><b>Aggiornamento automatico del modello:</b> se in futuro Google dovesse ritirare il modello preimpostato (<code>gemini-2.5-flash</code>), GuidaPA interroga automaticamente i server di Google, seleziona da sola il nuovo modello <i>Flash</i> attivo e completa la risposta senza interromperti. In qualsiasi momento puoi anche scegliere un modello diverso dal menu a tendina premendo <b>🔄 Aggiorna modelli</b>.</li>
+    </ol>
+
+    <h3>Cosa puoi chiedere a Gemini prima e durante il tour</h3>
+    <p>Premendo <b>✨ Gemini AI</b> (nella scheda servizio) oppure <b>✨ Chiedi a Gemini</b> / l'icona <b>✨</b> accanto a ogni tappa (in Modalità Tour), l'assistente conosce già le tappe scelte, la lingua del gruppo, il numero di partecipanti e le esigenze speciali. <b>Risponde sempre in italiano per la guida</b>, fornendo le traduzioni mirate quando richiesto:</p>
+    <ul>
+      <li><b>🎭 Aneddoti e curiosità:</b> dettagli iconografici, storie poco note e leggende popolari (distinguendo sempre la storia documentata dalla leggenda).</li>
+      <li><b>🌍 Legami col paese/lingua del gruppo:</b> es. legami normanni o inglesi (Guglielmo II e Giovanna d'Inghilterra, gli Ingham-Whitaker), svevi/tedeschi (Federico II), francesi, spagnoli/aragonesi.</li>
+      <li><b>🍋 Gastronomia e tradizioni vicine:</b> origine araba e monastica dei piatti, street food dei mercati storici, dolci delle feste.</li>
+      <li><b>🗣️ Glossario termini nella lingua del tour:</b> spiegazione in italiano dei termini architettonici/artistici chiave (es. <i>muqarnas</i>, chiostro binato, tarsie laviche, pantocratore) con l'esatta traduzione accanto nella lingua degli ospiti.</li>
+      <li><b>👨‍👩‍👧 Coinvolgere il gruppo / Domanda libera:</b> quiz visivi ("caccia al dettaglio") o risposta rapida a qualsiasi curiosità fatta da un turista.</li>
+    </ul>
+    <div class="box">
+      <b>📌 Trucco per lavorare senza rete (e in cuffia):</b> clicca su <b>📌 Salva offline nel tour</b> sopra le risposte migliori di Gemini. Gli appunti resteranno salvati dentro quel servizio (leggibili anche offline dentro il Duomo) e potrai anche ascoltarli con voce sintetizzata tramite <b>🔊 Ascolta</b>!
+    </div>
+  </section>
+
+  <section id="cap6" class="page-break">
+    <h2>6. Configurazione: Profilo, Agenzie, 48 Siti, Cartelletta e POI</h2>
+    <ul>
+      <li><b>⚙️ Profilo, regime fiscale e bollo:</b> inserisci nome, cognome, tesserino, P.IVA/C.F., IBAN, il tuo <b>regime fiscale</b> (<i>Forfettario/Esente IVA</i>, <i>Ritenuta d'acconto</i> o <i>Ordinario IVA</i>), l'addebito automatico della <b>marca da bollo da 2,00 €</b> per importi esenti superiori a 77,47 € e le tariffe standard.</li>
+      <li><b>🏢 Agenzie ed Estratto conto mensile:</b> registra ogni agenzia/tour operator con referente, contatti, giorni di pagamento pattuiti (es. 0, 30 o 60 giorni) ed eventuali <b>tariffe concordate dedicate</b>. Su ogni scheda agenzia trovi il pulsante <b>🧾 Estratto conto / Fattura mese</b> per generare il riepilogo mensile (compensi + spese anticipate esenti art. 15), inviarlo su WhatsApp/Email o stamparlo in PDF e <b>segnare in blocco</b> tutti i servizi selezionati come <i>Fatturati</i> o <i>Pagati</i> con un unico numero di fattura cumulativa.</li>
+      <li><b>🏛️ Catalogo di 48 Siti, 🖼️ Cartelletta digitale e ⭐ 14 Punti di fiducia (POI):</b> trovi <b>48 tappe precaricate</b> tra Palermo (Arabo-Normanna, Barocco, Oratori del Serpotta di Santa Cita e San Lorenzo, Kalsa, Mercati, Liberty, Luoghi della Memoria, Monte Pellegrino), Monreale e Cefalù/Gibilmanna, complete di coordinate GPS, fasce orarie feriali/festive, costi, link ufficiale <code>🌐</code> e pulsante <b>🖼️ Cartelletta</b> con tavole didattiche SVG offline e possibilità di aggiungere tue immagini zoomabili (<code>1×</code>, <code>2×</code>, <code>3×</code>) salvate in <code>IndexedDB</code>. In basso gestisci i tuoi <b>⭐ Punti di fiducia</b> (pasticcerie, botteghe artigiane, punti ombra, fontanelle, belvedere) visibili sulla mappa guida ma mai inclusi nei preventivi.</li>
+    </ul>
+  </section>
+
+  <section id="cap7">
+    <h2>7. Richieste, Calendario .ics, Crociere, Preventivi e Fatture</h2>
+    <ol>
+      <li><b>Inserimento richiesta ed estrazione AI:</b> clicca <b>+ Nuova richiesta</b> (lingua predefinita: <i>Italiano</i>), incolla il messaggio WhatsApp/email ricevuto e premi <b>✨ Compila campi dal testo (Gemini)</b> per compilare automaticamente agenzia, riferimento, data, ora, pax, lingua, punto d'incontro, tappe, contatti, radioguide ed eventuale orario <i>"Tutti a bordo"</i>.</li>
+      <li><b>🔎 Ricerca globale e 📅 Esportazione Calendario (<code>.ics</code>):</b> nella scheda <b>📥 Richieste</b> puoi cercare istantaneamente in tutto lo storico per <i>codice voucher slot, n° fattura/preventivo, rif. pratica, capogruppo, hotel, autista, nomi partecipanti o note</i>, filtrare per date (<i>Dal / Al</i>) o spuntare <b>⏰ solo fatture scadute</b>. Dalla barra superiore del servizio (<b>📅 Calendario</b>) o dall'<b>📅 Agenda mensile</b> (<b>📅 Esporta .ics</b>) scarichi l'appuntamento per <b>Google Calendar, Calendario iPhone o Outlook</b> completo di 2 sveglie automatiche (12h e 1h prima).</li>
+      <li><b>15 Pacchetti pronti, slot prenotati e ottimizzazione percorso:</b> carica uno dei <b>15 📦 Itinerari tipo</b> (o salva i tuoi con <b>💾 Salva come pacchetto</b>), inserisci eventuali <b>🎟️ Slot prenotati e codici PNR/voucher</b> e premi <b>🧭 Ottimizza ordine</b> (oppure usa <b>↑ Su / ↓ Giù</b>). La durata totale della scaletta ricalcola automaticamente sia i tempi di visita sia i <b>tempi reali di spostamento</b> a piedi o in bus tra una tappa e l'altra partendo dal punto d'incontro. Con <b>🗺️ Percorso (Google Maps ↗)</b> apri l'intero itinerario multi-tappa su Google Maps.</li>
+      <li><b>🚢 Modalità Crociera ("Tutti a bordo"), 🎟️ Scolaresche e 🎧 Soglia Radioguide:</b>
+        <ul>
+          <li><b>Gruppi Crociera:</b> aprendo <i>🚢 Gruppo Crociera</i> e indicando l'orario <b>"Tutti a bordo"</b> della nave e il margine varchi terminal (default <code>20'</code>), l'app calcola l'<b>ora massima di partenza dall'ultima tappa</b> in base al tempo di rientro verso la Stazione Marittima e ti avvisa se la scaletta sfora.</li>
+          <li><b>Gratuità, Ridotti e Scuole:</b> sotto <i>Ingressi inclusi</i> puoi aprire <i>🎟️ Gratuità / Ridotti / Scolaresche</i> per distinguere biglietti interi, ridotti e gratuiti (col tasto rapido <b>🎓 Regola scuola: 1 docente gratis ogni 10 pax</b>), riportati in automatico anche nel Preventivo.</li>
+          <li><b>Avvisi automatici intelligenti:</b> il pannello destro segnala sovrapposizioni d'agenda, chiusure settimanali, arrivi fuori fascia/slot, <b>date critiche siciliane</b> (<i>1ª domenica del mese gratuita</i>, <i>Festino 14–15/7</i>, <i>SS. Salvatore a Cefalù 2–6/8</i>, <i>Settimana Santa</i>, <i>Maratona di Palermo</i>, <i>23 maggio / 19 luglio</i>, <i>Gibilmanna</i>) e l'<b>obbligo radioguide</b> quando i <code>pax</code> superano la soglia dei monumenti in programma (≥ 10 pax per Monreale, Palatina, Cattedrale, Duomo di Cefalù; ≥ 15 pax negli altri interni) ma le radioguide risultano ancora <i>"Non previste"</i>.</li>
+        </ul>
+      </li>
+      <li><b>📲 Messaggi Vigilia con Dress Code automatico:</b> premendo <b>📲 Vigilia</b>, GuidaPA prepara i messaggi WhatsApp per capogruppo (nella sua lingua), autista e agenzia, aggiungendo automaticamente — se l'itinerario lo richiede — i promemoria nella lingua del gruppo su <b>👗 abbigliamento consono nei luoghi sacri</b> (spalle e ginocchia coperte), <b>🛃 controlli metal detector a Palazzo dei Normanni</b> e <b>🎫 documenti per riduzioni/scolaresche</b>.</li>
+      <li><b>Preventivo, Penali, Fatture e 📨 Sollecito gentile:</b> genera il PDF con <b>📄 Preventivo → 🖨️ Stampa / Salva PDF</b> (o applica una penale sotto data liberando lo slot in agenda). Quando una fattura supera la scadenza pattuita con l'agenzia, sia in <b>🏠 Oggi</b> sia nella scheda servizio compare il pulsante <b>📨 Sollecito gentile</b> con messaggio cortese già compilato (n° fattura, data servizio, importo + eventuali spese anticipate, IBAN) pronto per WhatsApp o Email.</li>
+    </ol>
+  </section>
+
+  <section id="cap8" class="page-break">
+    <h2>8. Modalità Tour, Mappa Stradale, Scontrini, QR Ospiti e Report</h2>
+    <p>Il giorno della visita apri la scheda <b>🚶 Tour</b> (o tocca <b>▶ Modalità tour</b> in <b>🏠 Oggi</b>). Layout e controlli sono ottimizzati sia per smartphone (uso con una mano) sia per PC/tablet:</p>
+    <ul>
+      <li><b>Barra di stato, tempi live e allerta Crociera:</b> in alto vedi l'orologio, la <b>fine prevista ricalcolata dal vivo</b> (tenendo conto anche di eventuali slot futuri e orari oltre la mezzanotte) e il margine di rientro. Per i gruppi crociera con <i>"Tutti a bordo"</i> impostato, mostra il conto alla rovescia fino all'ora massima di partenza per il Porto, diventando <b>arancione a ≤ 45'</b> e <b>rosso a ≤ 30'</b>.</li>
+      <li><b>👥 Conta partecipanti e 🎧 Contatore Radioguide (Whispers):</b> pulsanti grandi <code>−</code> / <code>+</code> con vibrazione, appello nominativo (compatibile anche con omonimi nella lista) e registro dei ricevitori consegnati e riconsegnati con avviso automatico se mancano apparecchi alla chiusura del tour.</li>
+      <li><b>🗺️ Mappa live con percorso stradale/pedonale e 📡 Geofencing GPS:</b> la mappa integrata traccia il percorso reale lungo strade e vicoli tra punto d'incontro e tappe (con distanza in km, vista Strade o <b>🛰️ Satellite</b>, e fallback offline automatico), mostrando <b>⭐ Miei POI</b>, <b>🚻 Bagni</b> e <b>🚌 Stalli Bus</b>. Con <b>📡 GPS tappe</b> attivo, l'app mostra la distanza in metri da ogni monumento, propone di avviare la tappa quando arrivi entro ~85 m e ti avvisa se ti allontani lasciandola aperta. Sopra l'elenco tappe, il pulsante <b>🗺️ Percorso (Google Maps ↗)</b> apre in un tocco l'intero itinerario su Google Maps.</li>
+      <li><b>🖼️ Cartelletta zoomabile, 🔊 Ripasso in cuffia e 🎤 Dettatura vocale:</b> apri le tavole storiche con <b>🖼️</b>, riascolta note e appunti AI con <b>🔊 Ascolta in cuffia</b> (Play/Pausa, <code>1×/1.25×</code>) e detta a voce spese o imprevisti nel diario coi pulsanti microfono <b>🎤</b>.</li>
+      <li><b>📱 QR Scheda Ospiti multilingua:</b> i turisti inquadrano il QR per aprire sul proprio telefono una pagina nella loro lingua (senza prezzi né dati d'agenzia) con contatto WhatsApp della guida, punto e ora di ritrovo, orario <i>Tutti a bordo</i> se previsto, elenco tappe con apertura automatica di <b>Apple Maps</b> (iPhone) o <b>Google Maps</b> (Android) e riquadro <b>ℹ️ Consigli utili</b> (dress code chiese, metal detector, documenti).</li>
+      <li><b>💶 Spese anticipate con 📷 Foto scontrini e 📄 Report finale:</b> accanto a ogni spesa anticipata puoi scattare o allegare la <b>foto dello scontrino/biglietto</b> (<code>📷</code>, salvata in <code>IndexedDB</code> e visualizzabile con <code>🧾 Foto</code>). Premendo <b>🏁 Chiudi tour e crea report</b>, il servizio passa a <b>Svolta</b> e puoi copiare/inviare il testo all'agenzia oppure premere <b>🖨️ Stampa report + scontrini</b> per esportare in un unico PDF il resoconto con tutte le foto dei giustificativi allegate.</li>
+    </ul>
+  </section>
+
+  <section id="cap9">
+    <h2>9. Pulsante Cattivo Tempo (Piano Pioggia al coperto)</h2>
+    <p>Un acquazzone improvviso a Ballarò o il vento forte sulla Rocca di Cefalù richiedono un cambio rapido di programma. Sia nella <b>Scheda Servizio</b> sia direttamente in <b>Modalità Tour</b> (accanto al titolo <i>Percorso</i>) trovi il pulsante <b>🌧️ Cattivo tempo: al coperto</b>.</p>
+    <ol>
+      <li><b>Analisi istantanea (funziona anche offline):</b> l'app individua tutte le tappe all'aperto (☀️) non ancora svolte e propone per ciascuna la migliore alternativa al coperto (🏛️) nella <b>stessa zona</b> (es. <i>Chiesa del Gesù</i> o <i>Oratori del Serpotta</i> al posto dei mercati e piazze a Palermo; <i>Museo Mandralisca</i> o <i>Osterio Magno</i> al posto della Rocca o del Lavatoio a Cefalù), escludendo automaticamente i musei chiusi in quel giorno della settimana.</li>
+      <li><b>Personalizzazione e anteprima tempi:</b> per ogni tappa puoi scegliere dal menu a tendina un altro monumento al chiuso, mantenere la tappa o rimuoverla, confrontando subito la durata totale prima e dopo.</li>
+      <li><b>Consigli logistici con Gemini (opzionale):</b> premendo <b>✨ Consigli pioggia con Gemini</b> ottieni suggerimenti in italiano su portici, passaggi riparati, caffè storici vicini per far sostare il gruppo all'asciutto e come presentare in modo brillante la variazione agli ospiti.</li>
+      <li><b>Applicazione e ripristino:</b> premendo <b>✅ Applica variante al coperto</b>, le tappe già visitate vengono preservate, il percorso residuo viene aggiornato e la variazione viene annotata automaticamente nel <b>Diario del tour</b> (così comparirà anche nel report finale per l'agenzia). Se più tardi torna il sole, riaprendo la stessa finestra compare il tasto <b>☀️ Ripristina itinerario originale</b>!</li>
+    </ol>
+  </section>
+
+  <section id="cap10">
+    <h2>10. Sicurezza, Privacy, Backup completo e domande frequenti</h2>
+    <ul>
+      <li><b>Dove vengono salvate le chiavi API di JSONBin e Gemini?</b> Esclusivamente nel tuo browser (chiave separata <code>guidapa_secrets_v1</code>). Non vengono mai incluse né nel codice pubblicato su GitHub né nei file <code>guidapa-backup.json</code> esportati.</li>
+      <li><b>Backup completo (dati + foto):</b> ogni 1–2 settimane vai in <b>⚙️ Profilo e dati → ⬇️ Scarica backup (JSON)</b>: il file esportato include sia tutti i servizi/agenzie/siti sia le immagini caricate nella Cartelletta e le foto degli scontrini salvate in <code>IndexedDB</code>, così puoi ripristinare tutto anche su un nuovo dispositivo con <b>⬆️ Ripristina backup</b>.</li>
+      <li><b>Ho aggiornato i file su GitHub ma sul telefono vedo ancora la versione precedente:</b> vai in <b>⚙️ Profilo e dati</b> e premi <b>🔄 Aggiorna versione app</b> (oppure chiudi e riapri l'app con internet attivo): la cache del Service Worker verrà svuotata e i nuovi file saranno caricati all'istante senza toccare i tuoi dati.</li>
+      <li><b>Posso usare GuidaPA senza JSONBin o senza Gemini?</b> Certamente: entrambi sono facoltativi. Senza JSONBin i dati restano sul dispositivo (trasferibili col backup JSON); senza Gemini tutte le altre funzioni (inclusi Piano Pioggia, Mappa, Calendario <code>.ics</code>, Estratto conto e codici QR) continuano a funzionare al 100% anche offline.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>GuidaPA v21</b> – Manuale Operativo per Guida Turistica (Palermo · Monreale · Cefalù)
+  </footer>
+</div>
+</body>
+</html>
